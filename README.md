@@ -76,7 +76,7 @@ Log: `~/Library/Logs/Yardmaster/yardmaster.log` (hosts only, unless `"logFullURL
 
 ## Download
 
-A signed, notarized build is at [tinygreencat.com/yardmaster](https://tinygreencat.com/yardmaster/).
+A signed build is at [tinygreencat.com/apps/yardmaster](https://tinygreencat.com/apps/yardmaster/).
 Yardmaster is free; there is nothing to activate.
 
 ## Shipping
