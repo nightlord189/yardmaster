@@ -7,7 +7,7 @@ private let localState = """
 {
   "profile": {
     "info_cache": {
-      "Profile 1": { "name": "IK", "user_name": "me@work.example", "hosted_domain": "work.example" },
+      "Profile 1": { "name": "Acme", "user_name": "me@work.example", "hosted_domain": "work.example" },
       "Default":   { "name": "Default", "user_name": "me@gmail.com", "hosted_domain": "NO_HOSTED_DOMAIN" }
     },
     "last_used": "Default"
@@ -26,13 +26,13 @@ private func writeFixture() throws -> URL {
         let profiles = try ChromeProfiles.load(from: writeFixture())
         #expect(profiles.map(\.directory) == ["Default", "Profile 1"])
         #expect(profiles[0] == ChromeProfile(directory: "Default", name: "Default", email: "me@gmail.com", hostedDomain: nil))
-        #expect(profiles[1] == ChromeProfile(directory: "Profile 1", name: "IK", email: "me@work.example", hostedDomain: "work.example"))
+        #expect(profiles[1] == ChromeProfile(directory: "Profile 1", name: "Acme", email: "me@work.example", hostedDomain: "work.example"))
     }
 
     @Test func resolvesByDirectoryNameOrEmail() throws {
         let profiles = try ChromeProfiles.load(from: writeFixture())
         #expect(ChromeProfiles.resolve("Profile 1", in: profiles)?.directory == "Profile 1")
-        #expect(ChromeProfiles.resolve("ik", in: profiles)?.directory == "Profile 1")
+        #expect(ChromeProfiles.resolve("acme", in: profiles)?.directory == "Profile 1")
         #expect(ChromeProfiles.resolve("ME@GMAIL.COM", in: profiles)?.directory == "Default")
         #expect(ChromeProfiles.resolve("Profile 7", in: profiles) == nil)
         #expect(ChromeProfiles.resolve("", in: profiles) == nil)
