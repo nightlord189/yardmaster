@@ -27,7 +27,8 @@ install -m 755 Resources/yardmaster-helper.sh "$OUT/Contents/Resources/"   # App
 # A real identity keeps the app's identity stable across rebuilds, so macOS does not forget the
 # default-browser choice. Developer ID first (what ships), then Apple Development, then ad-hoc.
 identity() { security find-identity -v -p codesigning 2>/dev/null | awk -F'"' "/$1/ {print \$2; exit}"; }
-IDENTITY="${YARDMASTER_SIGN_IDENTITY:-$(identity 'Developer ID Application')}"
+IDENTITY="${YARDMASTER_SIGN_IDENTITY:-$(identity 'Developer ID Application.*DNLSQH52NW')}"
+IDENTITY="${IDENTITY:-$(identity 'Developer ID Application')}"
 IDENTITY="${IDENTITY:-$(identity 'Apple Development')}"
 # YARDMASTER_SANDBOX=1 builds the App Store variant: App Sandbox on, Chrome reached through Launch Services.
 SIGN_OPTS=()
