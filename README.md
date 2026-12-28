@@ -83,7 +83,7 @@ Yardmaster is free; there is nothing to activate.
 
 `scripts/package-dmg.sh` produces a notarized `build/Yardmaster-<version>.dmg`: Developer ID signature,
 hardened runtime, app and image both stapled. One-time setup:
-`xcrun notarytool store-credentials yardmaster-notary --apple-id … --team-id …`.
+`xcrun notarytool store-credentials tgc-notary --apple-id … --team-id …`.
 `YARDMASTER_SKIP_NOTARIZE=1` skips the Apple round trips.
 
 ## App Store build

@@ -2,7 +2,7 @@
 # Direct distribution: Developer ID build → notarized, stapled build/Yardmaster-<version>.dmg.
 #
 # One-time setup (asks for an app-specific password from account.apple.com and keeps it in Keychain):
-#   xcrun notarytool store-credentials yardmaster-notary --apple-id <apple id> --team-id <team id>
+#   xcrun notarytool store-credentials tgc-notary --apple-id <apple id> --team-id <team id>
 #
 # YARDMASTER_SKIP_NOTARIZE=1 skips the two Apple round trips, for checking the image locally.
 set -euo pipefail
@@ -10,9 +10,10 @@ cd "$(dirname "$0")/.."
 
 APP=Yardmaster
 VERSION="$(tr -d '[:space:]' < VERSION)"
-PROFILE="${YARDMASTER_NOTARY_PROFILE:-yardmaster-notary}"
-IDENTITY="$(security find-identity -v -p codesigning | awk -F'"' '/Developer ID Application/ {print $2; exit}')"
-[ -n "$IDENTITY" ] || { echo "no Developer ID Application certificate in Keychain" >&2; exit 1; }
+PROFILE="${YARDMASTER_NOTARY_PROFILE:-tgc-notary}"
+TEAM="${YARDMASTER_TEAM_ID:-DNLSQH52NW}"
+IDENTITY="$(security find-identity -v -p codesigning | awk -F'"' -v team="($TEAM)" '/Developer ID Application/ && index($2, team) {print $2; exit}')"
+[ -n "$IDENTITY" ] || { echo "no Developer ID Application certificate for team $TEAM in Keychain" >&2; exit 1; }
 NOTARIZE=1
 [ "${YARDMASTER_SKIP_NOTARIZE:-0}" = "1" ] && NOTARIZE=0
 
