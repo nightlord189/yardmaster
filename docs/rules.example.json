@@ -1,0 +1,12 @@
+{
+  "defaultProfile": "Default",
+  "logFullURLs": false,
+  "rules": [
+    { "kind": "url", "match": "work.example.com", "profile": "Work", "comment": "company services always go to the work profile, whoever sent the link" },
+    { "kind": "url", "match": "work.atlassian.net", "profile": "Work" },
+    { "kind": "app", "match": "/Applications/Claude Work.app", "profile": "Work", "comment": "second Claude Desktop shares the bundle id with the personal one; match by path" },
+    { "kind": "app", "match": "com.tdesktop.Telegram", "profile": "Default", "comment": "family messengers → personal" },
+    { "kind": "app", "match": "net.whatsapp.WhatsApp", "profile": "Default" },
+    { "kind": "app", "match": "com.tinyspeck.slackmacgap", "profile": "Work" }
+  ]
+}
